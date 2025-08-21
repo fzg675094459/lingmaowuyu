@@ -1,0 +1,19 @@
+<!--pages/album/album.wxml-->
+<view class="album-container">
+  <block wx:if="{{album.length > 0}}">
+    <view class="photo-card" wx:for="{{album}}" wx:key="timestamp">
+      <image src="{{item.image}}" class="photo-image" mode="aspectFit"></image>
+      <view class="photo-info">
+        <text>拍摄于 Level {{item.level}}</text>
+        <text>心情: {{item.mood}}, 饱食度: {{item.satiety}}</text>
+        <text class="timestamp">{{item.formattedTime}}</text>
+      </view>
+    </view>
+  </block>
+  <block wx:else>
+    <view class="empty-state">
+      <text>相册还是空的，</text>
+      <text>在猫咪升级时会自动拍照哦！</text>
+    </view>
+  </block>
+</view>

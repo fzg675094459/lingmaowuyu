@@ -1,0 +1,40 @@
+<!--pages/index/index.wxml-->
+<view class="container">
+  <view class="status-bars">
+    <view class="status-bar">
+      <text>心情</text>
+      <view class="progress-container">
+        <view class="progress-bar" style="width: {{cat.mood}}%; background-color: #42b983;"></view>
+      </view>
+      <text>{{cat.mood}}</text>
+    </view>
+    <view class="status-bar">
+      <text>饱食度</text>
+      <view class="progress-container">
+        <view class="progress-bar" style="width: {{cat.satiety}}%; background-color: #f4a261;"></view>
+      </view>
+      <text>{{cat.satiety}}</text>
+    </view>
+  </view>
+
+  <view class="level-info">
+    <text>Level: {{cat.level}}</text>
+    <text>EXP: {{cat.exp}} / {{cat.expToNextLevel}}</text>
+  </view>
+
+  <view class="cat-container {{isInteracting ? 'interacting' : ''}}">
+    <image src="{{cat.image}}" class="cat-image" />
+  </view>
+
+  <view class="feedback-text">
+    <text>{{feedback}}</text>
+  </view>
+
+  <view class="action-buttons">
+    <button bindtap="onFeed">喂食</button>
+    <button bindtap="onPet">抚摸</button>
+    <button bindtap="onPlay">逗猫</button>
+  </view>
+
+  <button class="nav-button" bindtap="goToAlbum">成长相册</button>
+</view>
